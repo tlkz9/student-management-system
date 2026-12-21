@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Students</title></head>
+<body>
+  <h1>Student Records</h1>
+  <% if (!students || students.length === 0) { %><p>No student records found.</p><% } else { %>
+  <table border="1" cellpadding="8"><thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Year</th></tr></thead><tbody>
+  <% students.forEach(student => { %><tr><td><%= student.name %></td><td><%= student.email %></td><td><%= student.course %></td><td><%= student.year %></td></tr><% }); %>
+  </tbody></table><% } %>
+</body>
+</html>

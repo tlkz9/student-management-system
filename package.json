@@ -1,0 +1,23 @@
+{
+  "name": "student-management-system-integrated",
+  "version": "1.0.0",
+  "description": "Integrated Express.js Student Management System for Worksheets 4-7, retaining basic LMS book routes",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "node-cache": "^5.1.2"
+  }
+}

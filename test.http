@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:3443
+@token = @token = PASTE_DEMO_TOKEN_HERE
+@studentId = 6b28c2896e0f16fad7e36ab5
+
+### Health check
+GET {{baseUrl}}/health
+
+### Generate worksheet demo token (laboratory only)
+POST {{baseUrl}}/auth/demo-token
+Content-Type: application/json
+
+{}
+
+### Get all students (requires Bearer token)
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
+### Create student
+POST {{baseUrl}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Bruno Lucas",
+  "email": "bruno.lucas@example.com",
+  "course": "BSIT",
+  "year": 2
+}
+
+### Get student by ID
+GET {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Update student
+PUT {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Kurt Primo Lucas",
+  "email": "kurtprimo@example.com",
+  "course": "BSIT",
+  "year": 3
+}
+
+### Delete student
+DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Missing-token test (expected 401)
+GET {{baseUrl}}/students
+
+### Invalid-token test (expected 401)
+GET {{baseUrl}}/students
+Authorization: Bearer invalid.token.value
+
+### Original LMS authors route
+GET {{baseUrl}}/authors
